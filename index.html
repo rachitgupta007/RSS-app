@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSS Shakha Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="loading-screen" id="loadingScreen" aria-live="polite">
+      <div class="flag-mark" aria-hidden="true">
+        <div class="flag-cloth"><span class="flag-symbol">ॐ</span></div>
+        <div class="flag-pole"></div>
+      </div>
+      <h1>RSS Shakha Connect</h1>
+      <p>Welcome. Setting up your Shakha experience…</p>
+      <div class="loader"></div>
+    </div>
+
+    <header class="top-nav">
+      <div>
+        <p class="eyebrow">राष्ट्र सेवा · Shakha Level Platform</p>
+        <h1>RSS Shakha Connect</h1>
+      </div>
+      <div class="nav-actions">
+        <label class="font-control">Text size <input id="fontSize" type="range" min="14" max="20" value="16" /></label>
+        <label class="font-control">Language
+          <select id="langSelect">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main id="dashboard" class="dashboard" hidden>
+      <section class="hero card">
+        <div>
+          <h2 id="greeting">Namaste, Swayamsevak!</h2>
+          <p id="shakhaLabel">Shakha: Saraswati Nagar Shakha</p>
+          <p id="streakLabel" class="muted">Attendance streak: 0 weeks</p>
+        </div>
+        <div class="hero-actions">
+          <button id="editProfileBtn" class="button">Edit Profile</button>
+          <button id="notifyBtn" class="button button-primary">Enable Notifications</button>
+        </div>
+      </section>
+
+      <section class="tabs card">
+        <nav class="tab-nav" id="tabNav">
+          <button class="tab active" data-tab="overview">Overview</button>
+          <button class="tab" data-tab="events">Events</button>
+          <button class="tab" data-tab="resources">Resources</button>
+          <button class="tab" data-tab="forum">Forum</button>
+          <button class="tab" data-tab="volunteer">Volunteer</button>
+          <button class="tab" data-tab="notifications">Notifications</button>
+        </nav>
+      </section>
+
+      <section class="tab-panel active" id="overviewPanel">
+        <div class="grid-2">
+          <article class="card">
+            <h3>About Your Shakha</h3>
+            <p id="shakhaIntro"></p>
+            <ul class="contact-list" id="shakhaContacts"></ul>
+          </article>
+          <article class="card">
+            <h3>Quick Actions</h3>
+            <div class="chips">
+              <button class="chip" data-jump="events">RSVP upcoming events</button>
+              <button class="chip" data-jump="resources">Read learning path</button>
+              <button class="chip" data-jump="volunteer">Pick volunteer task</button>
+              <button class="chip" data-jump="forum">Post in forum</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="eventsPanel">
+        <div class="card">
+          <div class="section-head">
+            <h3>Upcoming Events</h3>
+            <label class="font-control">Filter
+              <select id="eventFilter">
+                <option value="all">All</option>
+                <option value="going">Going</option>
+                <option value="maybe">Maybe</option>
+                <option value="none">Not Responded</option>
+              </select>
+            </label>
+          </div>
+          <div id="events" class="event-grid"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="resourcesPanel">
+        <div class="card">
+          <div class="section-head">
+            <h3>Knowledge Resource Library</h3>
+            <input id="resourceSearch" placeholder="Search title or topic" />
+          </div>
+          <div class="chips" id="resourceFilters"></div>
+          <div id="resourceList" class="resource-grid"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="forumPanel">
+        <div class="grid-2">
+          <article class="card">
+            <h3>Community Forum</h3>
+            <form id="forumForm">
+              <label>Category
+                <select name="category" required>
+                  <option>Announcements</option>
+                  <option>Seva</option>
+                  <option>Study Circle</option>
+                  <option>Event Logistics</option>
+                </select>
+              </label>
+              <label>Post Title <input name="title" required /></label>
+              <label>Message <textarea name="message" rows="4" required></textarea></label>
+              <button class="button" type="submit">Post</button>
+            </form>
+          </article>
+          <article class="card">
+            <h3>Recent Discussions</h3>
+            <ul id="forumList" class="plain-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="volunteerPanel">
+        <div class="grid-2">
+          <article class="card">
+            <h3>Volunteer Preferences</h3>
+            <form id="volunteerPrefsForm">
+              <label>Skills <input name="skills" placeholder="teaching, logistics, health" /></label>
+              <label>Availability
+                <select name="availability">
+                  <option value="weekend">Weekend</option>
+                  <option value="weekday-evening">Weekday Evening</option>
+                  <option value="flexible">Flexible</option>
+                </select>
+              </label>
+              <button class="button" type="submit">Save Preferences</button>
+            </form>
+            <p class="message" id="prefsMessage"></p>
+          </article>
+          <article class="card">
+            <h3>Volunteer Opportunities</h3>
+            <div id="volunteerList" class="volunteer-grid"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="notificationsPanel">
+        <div class="grid-2">
+          <article class="card">
+            <h3>Notification Center</h3>
+            <ul id="noticeList" class="plain-list"></ul>
+          </article>
+          <article class="card">
+            <h3>Preferences</h3>
+            <form id="notificationPrefsForm">
+              <label><input type="checkbox" name="events" checked /> Event reminders</label>
+              <label><input type="checkbox" name="seva" checked /> Seva opportunities</label>
+              <label><input type="checkbox" name="learning" checked /> Learning updates</label>
+              <button class="button" type="submit">Save Preferences</button>
+            </form>
+            <p class="message" id="notificationMessage"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid-2 bottom-section">
+        <article class="card">
+          <h3>New Member Registration</h3>
+          <form id="registrationForm">
+            <div class="step active" data-step="1">
+              <label>Full Name <input name="name" required /></label>
+              <label>Mobile Number <input name="phone" required pattern="[0-9]{10}" /></label>
+              <button class="button" type="button" data-next="2">Next</button>
+            </div>
+            <div class="step" data-step="2">
+              <label>Area / Pincode <input name="location" id="locationInput" required /></label>
+              <label>Detected Shakha <input name="shakha" id="detectedShakha" readonly /></label>
+              <div class="inline-actions">
+                <button class="button" type="button" data-prev="1">Back</button>
+                <button class="button" type="button" id="geoBtn">Use My Location</button>
+                <button class="button" type="button" data-next="3">Next</button>
+              </div>
+            </div>
+            <div class="step" data-step="3">
+              <label>Interests <input name="interests" placeholder="seva, baudhik, sports" /></label>
+              <label><input type="checkbox" name="consent" required /> I consent to receive Shakha communication.</label>
+              <div class="inline-actions">
+                <button class="button" type="button" data-prev="2">Back</button>
+                <button class="button button-primary" type="submit">Register</button>
+              </div>
+            </div>
+          </form>
+          <p id="regMessage" class="message"></p>
+        </article>
+
+        <article class="card">
+          <h3>Feedback</h3>
+          <form id="feedbackForm">
+            <label>Suggestion Type
+              <select name="type">
+                <option>App Experience</option>
+                <option>Shakha Activities</option>
+                <option>Events</option>
+                <option>Resources</option>
+              </select>
+            </label>
+            <label>Your feedback
+              <textarea name="feedback" rows="5" required placeholder="Share your suggestion."></textarea>
+            </label>
+            <button class="button" type="submit">Submit Feedback</button>
+          </form>
+          <p id="feedbackMessage" class="message"></p>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="profileDialog">
+      <form id="profileForm" method="dialog">
+        <h3>Edit Profile</h3>
+        <label>Name <input name="name" required /></label>
+        <label>Shakha <input name="shakha" required /></label>
+        <label>Role
+          <select name="role">
+            <option>Member</option>
+            <option>Karyakarta</option>
+            <option>Volunteer Lead</option>
+          </select>
+        </label>
+        <label>Attendance Streak (weeks) <input type="number" min="0" name="streak" /></label>
+        <div class="inline-actions">
+          <button class="button" value="cancel">Cancel</button>
+          <button class="button button-primary" value="default">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
